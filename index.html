@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Model Gallery</title>
+    
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffffff;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+            align-items: center;
+        }
+
+        /* Left Side */
+        .description {
+            flex: 1;
+            padding: 60px;
+            max-width: 500px;
+            z-index: 2;
+        }
+
+        h1 { font-size: 2.5rem; color: #222; margin-bottom: 10px; }
+        p { line-height: 1.6; color: #555; min-height: 100px; }
+
+        /* Button Styling */
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 12px 24px;
+            font-size: 1rem;
+            cursor: pointer;
+            background-color: #333;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+
+        button:hover { background-color: #000; }
+        button:disabled { background-color: #ccc; cursor: not-allowed; }
+
+        /* Right Side */
+        .viewer-container {
+            flex: 1.5;
+            height: 100%;
+        }
+
+        model-viewer {
+            width: 100%;
+            height: 100%;
+            background-color: #ffffff;
+        }
+
+        @media (max-width: 768px) {
+            .container { flex-direction: column-reverse; }
+            .description { padding: 30px; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="description">
+            <h1 id="model-title">Sputnik: October 4th, 1957</h1>
+            <p id="model-desc">This was the first artifical satellite ever launched. It was a huge step in communication, and space technology. It was also the start of the space race and marked a huge Soviet success.</p>
+            
+            <div class="nav-buttons">
+                <button onclick="prevModel()">Previous</button>
+                <button onclick="nextModel()">Next</button>
+            </div>
+        </div>
+
+        <div class="viewer-container">
+            <model-viewer 
+                id="main-viewer"
+                src="/models/sputnik.glb" 
+                alt="3D Model" 
+                auto-rotate 
+                camera-controls 
+                shadow-intensity="1">
+            </model-viewer>
+        </div>
+    </div>
+
+    <script>
+        // Your list of models
+        const models = [
+            {
+                title: "Sputnik 1: October 4, 1957",
+                description: "This was the first artifical satellite ever launched. It was a huge step in communication, and space technology. It was also the start of the space race and marked a huge Soviet success.",
+                src: "/models/sputnik.glb"
+            },
+            {
+                title: "Vostok 1: April 12, 1961",
+                description: "This was the first human spaceflight. It was a very important milestone during the Space Race. The astronaut that made the brave flight was Yuri Gagarin.",
+                src: "/models/vostok_1.glb"
+            },
+            {
+                title: "Mercury-Redstone 3 / Freedom 7: April 12, 1961",
+                description: "First U.S. manned space flight showing how the U.S. was attempting to keep up with the immense progress that the Soviets made. It was piloted by Alan Shepard",
+                src: "/models/redstone.glb"
+            },
+            {
+                title: "Gemini: April 8, 1964 (first launch)",
+                description: "Gemini was the space capsule that was developed to support the astronauts on the future moon missions. It would be extremely helpful later on during the Apollo 11.",
+                src: "/models/gemini.glb"
+            },
+            {
+                title: "Apollo 11: July 16, 1969 - Jul 24, 1969",
+                description: "It's crew: Neil Armstrong, Michael Collins, and Buzz Aldrin were the first people to ever step on the moon. It is th elargest turning point for the U.S. during the Cold War. The next time humans step on the moon is in 2028; the first time in 59 years.",
+                src: "/models/apollo.glb"
+            }
+        ];
+
+        let currentIndex = 0;
+
+        const viewer = document.getElementById('main-viewer');
+        const titleEl = document.getElementById('model-title');
+        const descEl = document.getElementById('model-desc');
+
+        function updateGallery() {
+            const data = models[currentIndex];
+            
+            // Fade effect (optional)
+            viewer.style.opacity = 0.5;
+            
+            setTimeout(() => {
+                viewer.src = data.src;
+                titleEl.innerText = data.title;
+                descEl.innerText = data.description;
+                viewer.style.opacity = 1;
+            }, 200);
+        }
+
+        function nextModel() {
+            currentIndex = (currentIndex + 1) % models.length; // Loops back to start
+            updateGallery();
+        }
+
+        function prevModel() {
+            currentIndex = (currentIndex - 1 + models.length) % models.length; // Loops to end
+            updateGallery();
+        }
+    </script>
+
+</body>
+</html>
